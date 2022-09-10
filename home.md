@@ -1,5 +1,7 @@
 # Dream Mock Server
 
+## Introduction
+
 Dream Mock Server is basically a clone of Wiremock but with many added features. 
 
 From Wiremock it supports:
@@ -28,7 +30,6 @@ Not currently supported:
 * Request Matching: Logical AND and OR
 * Stubbing: Global fixed stub delays
 * Stubbing: Per-stub random delays
-* 
 
 Added features:
 * Request Matching: presence
@@ -38,5 +39,4 @@ Added features:
 
 ## Documentation
  
-### Request matching
 
