@@ -1,8 +1,8 @@
-# Dream Mock Server
+# Mimus Serve
 
 ## Introduction
 
-Dream Mock Server is basically a clone of Wiremock but with many added features. 
+Minus Serve is basically a clone of Wiremock but with many added features. 
 
 From Wiremock it supports:
 
