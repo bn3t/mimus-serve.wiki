@@ -1,7 +1,3 @@
----
-title: Proxying
----
-
 (This documentation is adapted from the original documentation of WireMock.)
 
 Mimus Serve has the ability to selectively proxy requests through to

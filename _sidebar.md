@@ -7,3 +7,5 @@
 [Response Templating](response-templating)
 
 [Scenarios](scenarios)
+
+[Proxying](proxying)
