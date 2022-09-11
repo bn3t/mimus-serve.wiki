@@ -32,6 +32,7 @@ Not currently supported:
 * Stubbing: Per-stub random delays
 
 Added features:
+
 * Request Matching: presence
 * Templating with JSONata
 * Dataset support
@@ -39,5 +40,10 @@ Added features:
 
 ## Documentation
  
+[Basic Stubbing](stubbing)
 
 [Request Matching](request-matching)
+
+[Stateful Behavior](scenarios)
+
+[Proxying](proxying)
