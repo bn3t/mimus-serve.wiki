@@ -21,47 +21,45 @@ The setup could be set up like this:
 
 ```json
 {
-    "mappings": [
-        {
-            "scenarioName": "To do list",
-            "requiredScenarioState": "Started",
-            "request": {
-                "method": "GET",
-                "url": "/todo/items"
-            },
-            "response": {
-                "status": 200,
-                "body": "<items><item>Buy milk</item></items>"
-            }
-        },
-        {
-            "scenarioName": "To do list",
-            "requiredScenarioState": "Started",
-            "newScenarioState": "Cancel newspaper item added",
-            "request": {
-                "method": "POST",
-                "url": "/todo/items",
-                "bodyPatterns": [
-                    { "contains": "Cancel newspaper subscription" }
-                ]
-            },
-            "response": {
-                "status": 201
-            }
-        },
-        {
-            "scenarioName": "To do list",
-            "requiredScenarioState": "Cancel newspaper item added",
-            "request": {
-                "method": "GET",
-                "url": "/todo/items"
-            },
-            "response": {
-                "status": 200,
-                "body": "<items><item>Buy milk</item><item>Cancel newspaper subscription</item></items>"
-            }
-        }
-    ]
+  "mappings": [
+    {
+      "scenarioName": "To do list",
+      "requiredScenarioState": "Started",
+      "request": {
+        "method": "GET",
+        "url": "/todo/items"
+      },
+      "response": {
+        "status": 200,
+        "body": "<items><item>Buy milk</item></items>"
+      }
+    },
+    {
+      "scenarioName": "To do list",
+      "requiredScenarioState": "Started",
+      "newScenarioState": "Cancel newspaper item added",
+      "request": {
+        "method": "POST",
+        "url": "/todo/items",
+        "bodyPatterns": [{ "contains": "Cancel newspaper subscription" }]
+      },
+      "response": {
+        "status": 201
+      }
+    },
+    {
+      "scenarioName": "To do list",
+      "requiredScenarioState": "Cancel newspaper item added",
+      "request": {
+        "method": "GET",
+        "url": "/todo/items"
+      },
+      "response": {
+        "status": 200,
+        "body": "<items><item>Buy milk</item><item>Cancel newspaper subscription</item></items>"
+      }
+    }
+  ]
 }
 ```
 
@@ -70,25 +68,11 @@ The setup could be set up like this:
 The state of all configured scenarios can be reset back to
 `Scenario.START` either by calling the HTTP API, send an empty `POST` request to `/__admin/scenarios/reset`.
 
-
-## Resetting a single scenario (TODO)
-
-You can reset the state of an individual scenario.
-
-This done via the HTTP API, send an empty `PUT` to `/__admin/scenarios/my_scenario/state`.
-
-
-## Setting the state of an individual scenario (TODO)
+## Setting the state of an individual scenario
 
 You can also set the state of an individual scenario to a specific value.
 
-Java:
-
-```java
-Mimus Serve.setScenarioState("my_scenario", "state_2");
-```
-
-HTTP:
+This done via the HTTP API, send `PUT` to `/__admin/scenarios/my_scenario/state` with an undefined state (i.e. empty object `{}`).
 
 ```json
 PUT /__admin/scenarios/my_scenario/state
@@ -96,3 +80,9 @@ PUT /__admin/scenarios/my_scenario/state
     "state": "state_2"
 }
 ```
+
+## Resetting a single scenario
+
+You can reset the state of an individual scenario.
+
+This done via the HTTP API, send `PUT` to `/__admin/scenarios/my_scenario/state` with an undefined state (i.e. empty object `{}`).
