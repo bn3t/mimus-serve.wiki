@@ -27,10 +27,10 @@ Options
 
 `-l, --logger string`: The logger level to use. If this parameter is not specified no logging is done. Logger values can be `error`, `warn`, `info`, `debug`. For instance, `--logger info`.
 
-`-f, --files string`: set the path from which to find files referenced with bodyFileName. Default to `./files`.  
+`-f, --files string`: set the path from which to find files referenced with bodyFileName. Default to `./files`.
 
 `-m, --mappings string`: set the path from which to find mapping files. All files with extension `*.json` or `*.yaml` are read to build the mapping configuration. Default to `./mapping`.
 
-`-d, --datasets string`: set the path from which to find dataset files.  All files with extension `*.json` or `*.yaml` are read to create datasets. The name of the file will be the dataset name. Default to `./datasets`.
+`-d, --datasets string`: set the path from which to find dataset files. All files with extension `*.json`, `*.yml` or `*.yaml` are read to create datasets. The name of the file will be the dataset name. Default to `./datasets`.
 
 `-t, --transform`: Force template expansion (handlebars) for all mappings.

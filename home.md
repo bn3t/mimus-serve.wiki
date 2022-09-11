@@ -35,16 +35,19 @@ Added features:
 
 - Request Matching: presence
 - Templating with JSONata
+- Specify mappings as YAML files
 - Dataset support
 - Dataset modification with processing
 
 ## Documentation
 
-[Command Line Paramters](cli)
+[Command Line Parameters](cli)
 
 [Basic Stubbing](stubbing)
 
 [Request Matching](request-matching)
+
+[YAML mapping syntax](yaml-mapping)
 
 [Stateful Behavior](scenarios)
 
