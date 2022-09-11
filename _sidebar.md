@@ -1,13 +1,15 @@
 [Home](home)
 
+[Command Line Usage](cli)
+
 [Basic Stubbing](stubbing)
 
 [Request Matching](request-matching)
 
-[Response Templating](response-templating)
+[YAML mapping syntax](yaml-mapping)
 
-[Scenarios](scenarios)
+[Stateful Behavior](scenarios)
 
 [Proxying](proxying)
 
-[CLI](cli)
+[Datasets](datasets)
