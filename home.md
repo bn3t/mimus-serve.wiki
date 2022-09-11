@@ -41,7 +41,7 @@ Added features:
 
 ## Documentation
 
-[Command Line Parameters](cli)
+[Command Line Usage](cli)
 
 [Basic Stubbing](stubbing)
 
@@ -52,3 +52,5 @@ Added features:
 [Stateful Behavior](scenarios)
 
 [Proxying](proxying)
+
+[Datasets](datasets)
