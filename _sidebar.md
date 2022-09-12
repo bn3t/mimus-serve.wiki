@@ -6,6 +6,8 @@
 
 [Request Matching](request-matching)
 
+[Response Templating](response-templating)
+
 [YAML mapping syntax](yaml-mapping)
 
 [Stateful Behavior](scenarios)
