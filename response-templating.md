@@ -8,18 +8,17 @@ render an identifier from part of the URL in the response body.
 
 ```json
 {
-    "request": {
-        "urlPath": "/templated"
-    },
-    "response": {
-        "body": "{{request.path.[0]}}",
-        "transformers": ["response-template"]
-    }
+  "request": {
+    "urlPath": "/templated"
+  },
+  "response": {
+    "body": "{{request.path.[0]}}",
+    "transformers": ["response-template"]
+  }
 }
 ```
 
 Command line parameters can be used to enable templating when running Mimus Serve [CLI](cli).
-
 
 ## Proxying
 
@@ -27,13 +26,13 @@ Templating also works when defining proxy URLs, e.g.
 
 ```json
 {
-    "request": {
-        "urlPath": "/templated"
-    },
-    "response": {
-        "proxyBaseUrl": "{{request.headers.X-WM-Proxy-Url}}",
-        "transformers": ["response-template"]
-    }
+  "request": {
+    "urlPath": "/templated"
+  },
+  "response": {
+    "proxyBaseUrl": "{{request.headers.X-WM-Proxy-Url}}",
+    "transformers": ["response-template"]
+  }
 }
 ```
 
@@ -43,14 +42,14 @@ The body file for a response can be selected dynamically by templating the file 
 
 ```json
 {
-    "request": {
-        "urlPathPattern": "/static/.*",
-        "method": "GET"
-    },
-    "response": {
-        "status": 200,
-        "bodyFileName": "files/{{request.pathSegments.[1]}}"
-    }
+  "request": {
+    "urlPathPattern": "/static/.*",
+    "method": "GET"
+  },
+  "response": {
+    "status": 200,
+    "bodyFileName": "files/{{request.pathSegments.[1]}}"
+  }
 }
 ```
 
@@ -86,12 +85,9 @@ The model of the request is supplied to the header and body templates. The follo
 
 `request.body` - Request body text (avoid for non-text bodies)
 
-#### TODO
-
 `request.cookies.<key>` - First value of a request cookie e.g. `request.cookies.JSESSIONID`
 
 `request.cookies.<key>.[<n>]` - nth value of a request cookie e.g. `request.cookies.JSESSIONID.[2]`
-
 
 ### Values that can be one or many
 
@@ -108,4 +104,3 @@ For instance, given a request URL like `/multi-query?things=1&things=2&things=3`
 {{request.query.things.[-1]}} // Will return 2
 {{request.query.things.last}} // Will return 3
 ```
-
