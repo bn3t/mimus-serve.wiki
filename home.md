@@ -54,3 +54,5 @@ Added features:
 [Proxying](proxying)
 
 [Datasets](datasets)
+
+[Simulating Faults](simulating-faults)
