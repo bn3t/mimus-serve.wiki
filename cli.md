@@ -10,6 +10,7 @@ Mimus Serve
 Options
 
   -h, --help              Display this usage guide.
+  -c, --config string     Path to the configuration file.
   -p, --port number       Specify the port to listen on.
   -H, --host string       Specify the host to listen on.
   -l, --logger string     Specify the logger to use.
@@ -21,9 +22,11 @@ Options
 
 ## Command Line parameters
 
+`-c, --config`: Path to a configuration file (See [Configuration](configuration))
+
 `-p, --port number`: set the port number to listen to. For instance, --port 3000. Defaults to `4000`.
 
-`-H, --host string`: The host or IP adress to bind to.
+`-H, --host string`: The host or IP adress to bind to. Defaults to `localhost`.
 
 `-l, --logger string`: The logger level to use. If this parameter is not specified no logging is done. Logger values can be `error`, `warn`, `info`, `debug`. For instance, `--logger info`.
 

@@ -17,3 +17,5 @@
 [Datasets](datasets)
 
 [Simulating Faults](simulating-faults)
+
+[Configuration](configuration)
