@@ -2,18 +2,17 @@
 
 Mimus Serve supports matching of requests to stubs and verification queries using the following attributes:
 
--   URL
--   HTTP Method
--   Query parameters
--   Headers
--   Cookies
--   Request body
+- URL
+- HTTP Method
+- Query parameters
+- Headers
+- Cookies
+- Request body
 
 Soon, we will also support:
 
--   Basic authentication (a special case of header matching)
--   Multipart/form-data
-
+- Basic authentication (a special case of header matching)
+- Multipart/form-data
 
 ## URL matching
 
@@ -75,9 +74,10 @@ All request attributes other than the URL can be matched using the following set
 
 This works for the following matching attributes:
 
--   Query parameters
--   Headers
--   Cookies
+- Query parameters
+- Headers
+- Cookies
+- Request Body
 
 ### Equality
 
@@ -381,9 +381,9 @@ is an object or array. A benefit of this is that this allows a sub-document to b
 
 ```json
 {
-    "outer": {
-        "inner": 42
-    }
+  "outer": {
+    "inner": 42
+  }
 }
 ```
 
