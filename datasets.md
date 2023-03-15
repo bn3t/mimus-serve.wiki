@@ -56,7 +56,8 @@ Most of the operation described below will only work when the dataset represents
 
 ### input
 
-`input` define what to use as the processing pipeline.
+`input` define what to use as the processing pipeline. This populates a temporary storage area (processingData) on
+which further steps will be able to operate.
 
 - `dataset`, selects which dataset to use as input
 - `expression`: specify a JSONata expression to filter the dataset used as input. Use `$` to use the dataset as is.
@@ -66,6 +67,8 @@ Most of the operation described below will only work when the dataset represents
 Use match to identify which part of the dataset will part of later mutations in the dataset.
 
 - `expression`: specify a JSONata expression to filter and find a match in the dataset.
+- `output`: the name of the variable to use to populate the matching data. This variable will be usable in a
+  later store step.
 
 ### store
 
@@ -76,6 +79,8 @@ Use store to modify the dataset during the processing pipeline.
   - `mergeWithRequestBody`: this operaton will merge the matched part of a dataset with the body of the request
   - `insertRequestBody`: this operation will insert the request body in the dataset
   - `deleteMatching`: the operation will delete the matching part from the dataset.
+- `input`: The input variable to be used in the store operation. Use `requestBody` to use the request body.
+- `match`: The name of the variable containing the matching information for this store operation.
 
 ### transform
 
@@ -83,6 +88,7 @@ The transform step allows to transform some data used as input using a JSONata e
 
 - `input`: indicate `requestBody` to use the request body as input of the transform operation
 - `expression`: the JSONata expression to use to transform the input
+- `output`: the name of the variable to use to store the result of the operation.
 
 ## Examples
 
@@ -91,6 +97,7 @@ The transform step allows to transform some data used as input using a JSONata e
 This example shows how to implement a PUT operation which will replace the corresponding part of the _tickets_ dataset by data in the body of the request.
 
 ```yaml
+name: Dataset PUT to modifiy existing ticket
 request:
   urlPathPattern: /datasets/tickets/.+
   method: PUT
@@ -100,8 +107,12 @@ processing:
     expression: $
   - type: match
     expression: $[ticketId=$request.pathSegments[2]]
+    output: matchingData
   - type: store
+    input: requestBody
+    match: matchingData
     operation: replaceWithRequestBody
+    output: currentData
   - type: response
     output: currentData
 response:
@@ -114,6 +125,7 @@ response:
 This example shows how to implement a PATCH operation which will merge the corresponding part of the _tickets_ dataset by data in the body of the request.
 
 ```yaml
+name: Dataset PATCH to modify existing ticket
 request:
   urlPathPattern: /datasets/tickets/.+
   method: PATCH
@@ -123,8 +135,12 @@ processing:
     expression: $
   - type: match
     expression: $[ticketId=$request.pathSegments[2]]
+    output: matchingData
   - type: store
+    input: requestBody
+    match: matchingData
     operation: mergeWithRequestBody
+    output: currentData
   - type: response
     output: currentData
 response:
@@ -136,6 +152,7 @@ response:
 This example shows how to implement a DELETE operation which will delete the corresponding part of the _tickets_ dataset.
 
 ```yaml
+name: Dataset DELETE to delete existing ticket
 request:
   urlPathPattern: /datasets/tickets/.+
   method: DELETE
@@ -145,7 +162,9 @@ processing:
     expression: $
   - type: match
     expression: $[ticketId=$request.pathSegments[2]]
+    output: matchingData
   - type: store
+    match: matchingData
     operation: deleteMatching
 response:
   status: 200
@@ -157,6 +176,7 @@ response:
 This example shows how to implement a POST operation which will insert the body of the request into the _tickets_ dataset. The request body is also transformed by a JSONata expression to populate a property by a new calculated `uuid`.
 
 ```yaml
+name: Dataset POST to add a ticket
 request:
   url: /datasets/tickets
   method: POST
@@ -166,9 +186,13 @@ processing:
     expression: $
   - type: transform
     input: requestBody
+    output: currentData
     expression: '$merge([$, {"ticketId": $uuid()}])'
   - type: store
+    input: currentData
+    match: matchingData
     operation: insertRequestBody
+    output: currentData
   - type: response
     output: currentData
 response:
